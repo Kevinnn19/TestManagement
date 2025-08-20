@@ -1,0 +1,123 @@
+{% extends 'test_app/base.html' %}
+
+{% block title %}Test Results{% endblock %}
+
+{% block content %}
+    <div class="page-background">
+        <div class="results-container">
+            <div class="results-box">
+                <h2 class="results-title">Your Test Results</h2>
+                <table class="results-table">
+                    <tr>
+                        <th>Test</th>
+                        <th>Score</th>
+                        <th>Total Questions</th>
+                        <th>Date Taken</th>
+                    </tr>
+                    {% for result in results %}
+                    <tr>
+                        <td>{{ result.test.title }}</td>
+                        <td>{{ result.score }}</td>
+                        <td>{{ result.total_questions }}</td>
+                        <td>{{ result.date_taken }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">No test results found.</td>
+                    </tr>
+                    {% endfor %}
+                </table>
+
+                <div class="button-container">
+                    <button class="back-btn" onclick="window.location.href='{% url 'dashboard' %}'">Go Back</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Full white background covering the middle section */
+        .page-background {
+            background-color: white;
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .results-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            padding: 20px;
+        }
+
+        /* Increased the size of results-box */
+        .results-box {
+            background: #ffffff;
+            padding: 40px; /* Increased padding */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 800px; /* Increased max width */
+            width: 95%;
+        }
+
+        .results-title {
+            font-size: 26px; /* Slightly bigger title */
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .results-table th, 
+        .results-table td {
+            border: 1px solid #ddd;
+            padding: 14px; /* Slightly increased padding */
+            text-align: center;
+        }
+
+        .results-table th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+
+        .results-table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .results-table tr:hover {
+            background-color: #ecf0f1;
+        }
+
+        .button-container {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .back-btn {
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 24px; /* Slightly bigger button */
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .back-btn:hover {
+            background-color: #5a6268;
+        }
+    </style>
+{% endblock %}

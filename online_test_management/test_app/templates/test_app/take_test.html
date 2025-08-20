@@ -1,0 +1,158 @@
+{% extends 'test_app/base.html' %}
+
+{% block title %}Take a Test{% endblock %}
+
+{% block content %}
+<div class="take-test-container">
+    <div class="take-test-box">
+        <h2 class="test-title">Select Test</h2>
+        <form method="post" class="test-form">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="subject">Select Subject:</label>
+                <select id="subject" name="subject">
+                    <option value="">-- Select a Subject --</option>
+                    {% for subject in form.fields.subject.queryset %}
+                        <option value="{{ subject.id }}">{{ subject.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="topic">Select Topic:</label>
+                <select id="topic" name="topic" disabled>
+                    <option value="">-- Select a Topic --</option>
+                </select>
+            </div>
+
+            <div class="button-container">
+                <button type="submit" id="start-test-btn" class="start-btn" disabled>Start Test</button>
+                <button type="button" class="back-btn" onclick="window.location.href='{% url 'dashboard' %}'">Go Back</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById("subject").addEventListener("change", function () {
+    let subjectId = this.value;
+    let topicSelect = document.getElementById("topic");
+    let startBtn = document.getElementById("start-test-btn");
+
+    if (subjectId) {
+        fetch(`/get-topics/${subjectId}/`)
+            .then(response => response.json())
+            .then(data => {
+                topicSelect.innerHTML = '<option value="">-- Select a Topic --</option>';
+                data.topics.forEach(topic => {
+                    let option = document.createElement("option");
+                    option.value = topic.id;
+                    option.textContent = topic.name;
+                    topicSelect.appendChild(option);
+                });
+                topicSelect.disabled = false;
+            });
+    } else {
+        topicSelect.innerHTML = '<option value="">-- Select a Topic --</option>';
+        topicSelect.disabled = true;
+        startBtn.disabled = true;
+    }
+});
+
+document.getElementById("topic").addEventListener("change", function () {
+    document.getElementById("start-test-btn").disabled = !this.value;
+});
+</script>
+
+<style>
+    .take-test-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: calc(100vh - 80px);
+    padding: 20px;
+    background: white; /* Removed grey background */
+}
+
+
+    .take-test-box {
+        width: 100%;
+        max-width: 500px;
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.2);
+        text-align: center;
+    }
+
+    .test-title {
+        font-size: 24px;
+        color: #004080;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+        text-align: left;
+    }
+
+    .form-group label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .form-group select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+    .button-container {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+    }
+
+    .start-btn {
+        background: #007acc;
+        color: white;
+        font-size: 16px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .start-btn:hover {
+        background: #005fa3;
+        transform: scale(1.05);
+    }
+
+    .start-btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+    }
+
+    .back-btn {
+        background: #999;
+        color: white;
+        font-size: 16px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        background: #777;
+        transform: scale(1.05);
+    }
+</style>
+
+{% endblock %}

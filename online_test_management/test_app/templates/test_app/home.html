@@ -1,0 +1,203 @@
+{% extends 'test_app/base.html' %}
+
+
+{% block content %}
+    <style>
+         body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f8fc;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 80%;
+    height: 80vh;
+    overflow-y: auto;
+    padding: 40px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-section {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+h2 {
+    color: #004080;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #333;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.info-section {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: nowrap;
+    margin-bottom: 40px;
+    width: 100%;
+}
+
+.info-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 30%;
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.info-card:hover {
+    transform: scale(1.05);
+}
+
+h4 {
+    color: #004080;
+    margin-bottom: 20px;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    margin: 20px 0;
+    font-size: 16px;
+    color: #555;
+}
+
+/* Updated table styles */
+.table-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px; /* Increased spacing above the table */
+    margin-bottom: 40px; /* Added spacing below the table */
+    width: 100%;
+    overflow-x: auto; /* Enables horizontal scrolling if needed */
+    padding: 10px; /* Adds some padding around the table */
+}
+
+h3 {
+    margin-bottom: 10px;
+}
+
+table {
+    min-width: 800px; /* Ensures table doesn't shrink too much */
+    max-width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    overflow: auto;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 16px;
+    text-align: center;
+}
+
+th {
+    background-color: #004080;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f4f8fc;
+}
+
+@media (max-width: 768px) {
+    .info-section {
+        flex-direction: column;
+        align-items: center;
+    }
+    .info-card {
+        width: 90%;
+    }
+    .main-content {
+        width: 95%;
+    }
+    .table-container {
+        overflow-x: scroll; /* Ensures scrolling on smaller screens */
+    }
+}
+    </style>
+
+    <section>
+        <h3>How Online Test Management System Works?</h3>
+
+        <div class="info-section">
+            <div class="info-card">
+                <h4>Pre-Test</h4>
+                <ul>
+                    <li><strong>Student Registration & Profile Management:</strong> Students can sign up, log in, and update their profiles to start their journey.</li>
+                    <li><strong>Subject & Test Selection:</strong> Students can choose their subjects and tests based on available exams.</li>
+                    <li><strong>MCQ-Based Question Bank:</strong> The system generates randomized multiple-choice questions to ensure fairness.</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h4>During Test</h4>
+                <ul>
+                    <li><strong>User-Friendly Test Interface:</strong> Students take MCQ-based exams with a timer and easy navigation.</li>
+                    <li><strong>Auto-Save & Resume Feature:</strong> The system saves answers in real-time to prevent data loss.</li>
+                    <li><strong>Instant Submission & Secure Processing:</strong> Students submit tests securely, and answers are processed automatically.</li>
+                </ul>
+            </div>
+
+            <div class="info-card">
+                <h4>Post-Test</h4>
+                <ul>
+                    <li><strong>Instant Evaluation & Result Generation:</strong> MCQ answers are evaluated instantly, and students can view their scores.</li>
+                    <li><strong>Performance Analysis:</strong> The system provides insights into strengths and areas for improvement.</li>
+                    <li><strong>Access Past Results Anytime:</strong> Students can revisit their test history and track progress.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h3>Traditional Exams vs. Online Test Management System</h3>
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th>Traditional Examination System</th>
+                    <th>Online Test Management System</th>
+                </tr>
+                <tr>
+                    <td>Students must travel to the exam center</td>
+                    <td>Students can take exams from anywhere</td>
+                </tr>
+                <tr>
+                    <td>Requires pen, paper, and exam halls</td>
+                    <td>Only a computer and internet are needed</td>
+                </tr>
+                <tr>
+                    <td>Manual checking of answers</td>
+                    <td>Automated evaluation of MCQs</td>
+                </tr>
+                <tr>
+                    <td>Results take time to process</td>
+                    <td>Instant results & analytics</td>
+                </tr>
+            </table>
+        </div>
+    </section>
+{% endblock %}

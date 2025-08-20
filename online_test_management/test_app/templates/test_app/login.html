@@ -1,0 +1,121 @@
+{% extends 'test_app/base.html' %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="login-container">
+    <h2>Login</h2>
+    <form method="post" class="login-form">
+        {% csrf_token %}
+        <div class="form-group">
+            {{ form.as_p }}
+        </div>
+        <button type="submit" class="login-button">Login</button>
+    </form>
+    <p class="signup-text">Don't have an account? <a href="{% url 'signup' %}">Sign up</a></p>
+</div>
+
+<style>
+    /* Center the login container */
+    .login-container {
+        max-width: 350px;
+        margin: 60px auto;
+        padding: 25px;
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+    }
+
+    /* Login heading */
+    .login-container h2 {
+        color: #004080;
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    /* Form Styling */
+    .login-form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        text-align: left;
+    }
+
+    .form-group {
+        text-align: left;
+    }
+
+    /* Fix input width issue */
+    .login-form input {
+        width: calc(100% - 20px); /* Ensures inputs fit inside container */
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 14px;
+        transition: border 0.3s ease;
+        box-sizing: border-box; /* Prevents overflow issues */
+        display: block;
+        margin: 5px auto;
+    }
+
+    /* Ensure form labels align properly */
+    .login-form label {
+        font-weight: bold;
+        margin-bottom: 5px;
+        display: block;
+        font-size: 14px;
+        color: #333;
+        text-align: left;
+    }
+
+    /* Login button */
+    .login-button {
+        background: linear-gradient(135deg, #007bff, #0056b3);
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .login-button:hover {
+        background: linear-gradient(135deg, #0056b3, #004080);
+        transform: scale(1.05);
+    }
+
+    /* Signup text */
+    .signup-text {
+        margin-top: 15px;
+        font-size: 14px;
+        color: #555;
+    }
+
+    .signup-text a {
+        color: #007bff;
+        text-decoration: none;
+        font-weight: bold;
+        transition: color 0.3s ease-in-out;
+    }
+
+    .signup-text a:hover {
+        color: #0056b3;
+        text-decoration: underline;
+    }
+
+    /* Responsive Fix for Small Screens */
+    @media (max-width: 400px) {
+        .login-container {
+            width: 90%;
+            padding: 15px;
+        }
+
+        .login-form input {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}
